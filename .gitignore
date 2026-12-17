@@ -1,0 +1,33 @@
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Test results
+**/TestResults/
+*.trx
+coverage/
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db

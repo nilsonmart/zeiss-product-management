@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Zeiss.ProductManagement.Api/Zeiss.ProductManagement.Api.csproj" />
+    <Project Path="src/Zeiss.ProductManagement.Application/Zeiss.ProductManagement.Application.csproj" />
+    <Project Path="src/Zeiss.ProductManagement.Domain/Zeiss.ProductManagement.Domain.csproj" />
+    <Project Path="src/Zeiss.ProductManagement.Infrastructure/Zeiss.ProductManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zeiss.ProductManagement.IntegrationTests/Zeiss.ProductManagement.IntegrationTests.csproj" />
+    <Project Path="tests/Zeiss.ProductManagement.UnitTests/Zeiss.ProductManagement.UnitTests.csproj" />
+  </Folder>
+</Solution>
