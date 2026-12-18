@@ -1,0 +1,17 @@
+<section class="page">
+  <header class="page__header">
+    <a routerLink="/products" class="link">← Back to products</a>
+    <h1>Create product</h1>
+  </header>
+
+  @if (error(); as errorMessage) {
+    <app-error-message [message]="errorMessage" [dismissible]="true" (dismissed)="clearError()" />
+  }
+
+  <app-product-form
+    mode="create"
+    [submitting]="submitting()"
+    (createSubmitted)="onCreate($event)"
+    (cancelled)="onCancel()"
+  />
+</section>

@@ -1,0 +1,59 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Products</h1>
+      <p class="page__subtitle">{{ activeFilter() }}</p>
+    </div>
+    <a routerLink="/products/new" class="btn btn--primary">Create product</a>
+  </header>
+
+  <app-product-filters
+    [disabled]="loading()"
+    (searchRequested)="onSearch($event)"
+    (stockFilterRequested)="onStockFilter($event)"
+    (resetRequested)="loadAll()"
+  />
+
+  @if (error(); as errorMessage) {
+    <app-error-message [message]="errorMessage" [dismissible]="true" (dismissed)="clearError()" />
+  }
+
+  @if (loading()) {
+    <app-loading-spinner message="Loading products..." />
+  } @else if (!error() && products().length === 0) {
+    <p class="empty">No products found.</p>
+  } @else if (products().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Created (UTC)</th>
+            <th>Updated (UTC)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.id) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.description || '—' }}</td>
+              <td>{{ product.price | currency: 'EUR' }}</td>
+              <td>{{ product.stock }}</td>
+              <td>{{ product.createdAtUtc | date: 'yyyy-MM-dd HH:mm' }}</td>
+              <td>{{ product.updatedAtUtc | date: 'yyyy-MM-dd HH:mm' }}</td>
+              <td>
+                <a [routerLink]="['/products', product.id]" class="link">Details</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

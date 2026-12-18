@@ -1,0 +1,22 @@
+<section class="page">
+  <header class="page__header">
+    <a [routerLink]="['/products', product()?.id]" class="link">← Back to details</a>
+    <h1>Edit product</h1>
+  </header>
+
+  @if (error(); as errorMessage) {
+    <app-error-message [message]="errorMessage" [dismissible]="true" (dismissed)="clearError()" />
+  }
+
+  @if (loading()) {
+    <app-loading-spinner message="Loading product..." />
+  } @else if (product(); as current) {
+    <app-product-form
+      mode="edit"
+      [product]="current"
+      [submitting]="submitting()"
+      (updateSubmitted)="onUpdate($event)"
+      (cancelled)="onCancel()"
+    />
+  }
+</section>

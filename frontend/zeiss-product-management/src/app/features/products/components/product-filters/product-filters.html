@@ -1,0 +1,39 @@
+<section class="filters" aria-label="Product filters">
+  <form class="filters__group" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+    <h2>Search by name</h2>
+    <label>
+      Name
+      <input type="text" formControlName="name" placeholder="Partial product name" />
+    </label>
+    @if (searchForm.controls.name.touched && searchForm.controls.name.invalid) {
+      <p class="field-error">Name is required.</p>
+    }
+    <button type="submit" class="btn btn--primary" [disabled]="disabled()">Search</button>
+  </form>
+
+  <form class="filters__group" [formGroup]="stockForm" (ngSubmit)="onStockFilter()">
+    <h2>Filter by stock</h2>
+    <div class="filters__row">
+      <label>
+        Min
+        <input type="number" formControlName="min" min="0" />
+      </label>
+      <label>
+        Max
+        <input type="number" formControlName="max" min="0" />
+      </label>
+    </div>
+    @if (stockForm.controls.min.touched && stockForm.controls.min.invalid) {
+      <p class="field-error">Min must be 0 or greater.</p>
+    }
+    @if (stockForm.controls.max.touched && stockForm.controls.max.invalid && !stockForm.controls.max.errors?.['range']) {
+      <p class="field-error">Max must be 0 or greater.</p>
+    }
+    @if (stockForm.controls.max.errors?.['range']) {
+      <p class="field-error">Min must not exceed max.</p>
+    }
+    <button type="submit" class="btn btn--primary" [disabled]="disabled()">Apply stock filter</button>
+  </form>
+
+  <button type="button" class="btn btn--secondary" (click)="onReset()" [disabled]="disabled()">Show all products</button>
+</section>

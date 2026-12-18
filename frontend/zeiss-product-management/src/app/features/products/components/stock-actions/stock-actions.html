@@ -1,0 +1,20 @@
+<section class="stock-actions" aria-label="Stock actions">
+  <h2>Stock adjustments</h2>
+  <form class="stock-actions__form" [formGroup]="form">
+    <label>
+      Quantity
+      <input type="number" formControlName="quantity" min="1" step="1" />
+    </label>
+    @if (form.controls.quantity.touched && form.controls.quantity.invalid) {
+      <p class="field-error">Quantity must be greater than 0.</p>
+    }
+    <div class="stock-actions__buttons">
+      <button type="button" class="btn btn--primary" (click)="onAdd()" [disabled]="busy()">
+        Add stock
+      </button>
+      <button type="button" class="btn btn--secondary" (click)="onDecrement()" [disabled]="busy()">
+        Decrement stock
+      </button>
+    </div>
+  </form>
+</section>

@@ -12,6 +12,18 @@ builder.Services.AddExceptionHandler<DomainValidationExceptionHandler>();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
+const string developmentCorsPolicy = "DevelopmentCors";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(developmentCorsPolicy, policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
+    });
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsEnvironment("Testing"))
@@ -24,6 +36,7 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseCors(developmentCorsPolicy);
 }
 
 app.UseHttpsRedirection();

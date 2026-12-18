@@ -1,0 +1,44 @@
+<form class="product-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    Name
+    <input type="text" formControlName="name" maxlength="150" />
+  </label>
+  @if (form.controls.name.touched && form.controls.name.invalid) {
+    <p class="field-error">Name is required (max 150 characters).</p>
+  }
+
+  <label>
+    Description
+    <textarea formControlName="description" rows="4" maxlength="500"></textarea>
+  </label>
+  @if (form.controls.description.touched && form.controls.description.invalid) {
+    <p class="field-error">Description must be at most 500 characters.</p>
+  }
+
+  <label>
+    Price
+    <input type="number" formControlName="price" min="0.01" step="0.01" />
+  </label>
+  @if (form.controls.price.touched && form.controls.price.invalid) {
+    <p class="field-error">Price must be greater than 0.</p>
+  }
+
+  @if (mode() === 'create') {
+    <label>
+      Initial stock
+      <input type="number" formControlName="stock" min="0" step="1" />
+    </label>
+    @if (form.controls.stock.touched && form.controls.stock.invalid) {
+      <p class="field-error">Stock must be 0 or greater.</p>
+    }
+  }
+
+  <div class="product-form__actions">
+    <button type="submit" class="btn btn--primary" [disabled]="submitting()">
+      {{ mode() === 'create' ? 'Create product' : 'Save changes' }}
+    </button>
+    <button type="button" class="btn btn--secondary" (click)="cancelled.emit()" [disabled]="submitting()">
+      Cancel
+    </button>
+  </div>
+</form>

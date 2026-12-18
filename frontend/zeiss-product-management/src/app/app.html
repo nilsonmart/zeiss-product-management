@@ -1,0 +1,15 @@
+<div class="shell">
+  <header class="shell__header">
+    <a routerLink="/products" class="shell__brand">ZEISS Product Management</a>
+    <nav class="shell__nav" aria-label="Main">
+      <a routerLink="/products" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+        Products
+      </a>
+      <a routerLink="/products/new" routerLinkActive="is-active">Create</a>
+    </nav>
+  </header>
+
+  <main class="shell__main">
+    <router-outlet />
+  </main>
+</div>

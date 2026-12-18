@@ -1,0 +1,8 @@
+<div class="error" role="alert">
+  <p>{{ message() }}</p>
+  @if (dismissible()) {
+    <button type="button" class="error__dismiss" (click)="dismissed.emit()" aria-label="Dismiss error">
+      Dismiss
+    </button>
+  }
+</div>

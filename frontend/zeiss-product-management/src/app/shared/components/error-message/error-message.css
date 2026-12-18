@@ -1,0 +1,25 @@
+.error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c97878;
+  background: #fdf2f2;
+  color: #7a2e2e;
+  border-radius: 6px;
+}
+
+.error p {
+  margin: 0;
+}
+
+.error__dismiss {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
