@@ -1,3 +1,4 @@
+using Zeiss.ProductManagement.Api.Exceptions;
 using Zeiss.ProductManagement.Application;
 using Zeiss.ProductManagement.Infrastructure;
 using Zeiss.ProductManagement.Infrastructure.Persistence.Seed;
@@ -6,12 +7,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<DomainValidationExceptionHandler>();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
-await ProductDbSeeder.SeedAsync(app.Services);
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    await ProductDbSeeder.SeedAsync(app.Services);
+}
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
@@ -25,3 +33,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program;
