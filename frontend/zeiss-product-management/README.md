@@ -1,59 +1,77 @@
-# ZeissProductManagement
+# ZEISS Product Management — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Angular UI for ZEISS product management. It consumes the REST API at `http://localhost:5258` and covers the catalog, CRUD operations, and stock adjustments.
 
-## Development server
+Full setup for the database, User Secrets, Docker Compose, migrations, and backend is in the [root README](../../README.md).
 
-To start a local development server, run:
+## Technologies and architecture
 
-```bash
-ng serve
+- Angular 22 with standalone components
+- TypeScript strict
+- Reactive Forms
+- RxJS and `HttpClient`
+- Routes for list, create, detail, and edit
+
+Main structure:
+
+- `src/app/core` — HTTP error interceptor and error models
+- `src/app/features/products` — pages, components, API service, and product models
+- `src/app/shared` — loading spinner and error message
+- `src/environments` — API base URL
+
+`ProductApiService` is the only HTTP access point. The interceptor converts API Problem Details into messages shown in the UI.
+
+## Features
+
+- List products
+- Search by name
+- Filter by stock range
+- View product details
+- Create and edit products
+- Delete products
+- Decrement and increment stock
+
+Routes:
+
+| Route | Page |
+|---|---|
+| `/products` | List |
+| `/products/new` | Create |
+| `/products/:id` | Detail |
+| `/products/:id/edit` | Edit |
+
+## Prerequisites
+
+- Node.js 24.x and npm 11.x
+- API running at `http://localhost:5258`
+- SQL Server configured as described in the root README
+
+Run the commands below from `frontend/zeiss-product-management`.
+
+## Installation
+
+```powershell
+npm ci
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The application is available at `http://localhost:4200`. The product list opens at `http://localhost:4200/products`.
 
-```bash
-ng generate --help
+## Production build
+
+```powershell
+npm run build
 ```
 
-## Building
+Build artifacts are written to `dist/zeiss-product-management`.
 
-To build the project run:
+## Tests
 
-```bash
-ng build
+```powershell
+npx ng test --watch=false
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -6,6 +6,8 @@
 **/appsettings.Local.json
 
 # .NET
+bin/
+obj/
 **/bin/
 **/obj/
 .vs/
@@ -18,6 +20,9 @@
 coverage/
 
 # Angular / Node
+node_modules/
+dist/
+.angular/
 **/node_modules/
 **/dist/
 **/.angular/

@@ -1,6 +1,58 @@
 @Zeiss.ProductManagement.Api_HostAddress = http://localhost:5258
+@seedProductId = 100000
+@driveSafeId = 100002
+@singleVisionId = 100001
+@photoFusionId = 100004
 
-GET {{Zeiss.ProductManagement.Api_HostAddress}}/weatherforecast/
+### List products
+GET {{Zeiss.ProductManagement.Api_HostAddress}}/api/products
 Accept: application/json
 
-###
+### Create product
+POST {{Zeiss.ProductManagement.Api_HostAddress}}/api/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "ZEISS Office Lens",
+  "description": "Lens designed for office and near vision work.",
+  "price": 259.90,
+  "stock": 12
+}
+
+### Get product by ID
+GET {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/{{seedProductId}}
+Accept: application/json
+
+### Update product
+# Updates name, description, and price. Does not change ID or stock.
+PUT {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/{{driveSafeId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "ZEISS DriveSafe Lens",
+  "description": "Optimized lens for day and night driving.",
+  "price": 359.00
+}
+
+### Delete product
+# Removes the selected product. Recreate it afterwards if the seed catalog must be restored.
+DELETE {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/{{photoFusionId}}
+
+### Decrement stock
+POST {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/{{seedProductId}}/decrement-stock/1
+Accept: application/json
+
+### Add to stock
+POST {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/{{singleVisionId}}/add-to-stock/2
+Accept: application/json
+
+### Search products by name
+GET {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/search?name=DriveSafe
+Accept: application/json
+
+### Filter products by stock range
+# Inclusive range. With the seed catalog, 15-25 matches stocks 15, 18, and 25.
+GET {{Zeiss.ProductManagement.Api_HostAddress}}/api/products/stock-level?min=15&max=25
+Accept: application/json
