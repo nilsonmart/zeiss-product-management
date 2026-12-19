@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Zeiss.ProductManagement.Application.Interfaces.Persistence;
-using Zeiss.ProductManagement.IntegrationTests.Fakes;
+using Zeiss.ProductManagement.TestUtilities.Fakes;
 
 namespace Zeiss.ProductManagement.IntegrationTests;
 

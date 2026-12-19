@@ -2,9 +2,9 @@ using System.Reflection;
 using Zeiss.ProductManagement.Application.Interfaces.Persistence;
 using Zeiss.ProductManagement.Domain.Entities;
 
-namespace Zeiss.ProductManagement.UnitTests.Fakes;
+namespace Zeiss.ProductManagement.TestUtilities.Fakes;
 
-internal sealed class InMemoryProductRepository : IProductRepository
+public sealed class InMemoryProductRepository : IProductRepository
 {
     private readonly object _sync = new();
     private readonly Dictionary<int, Product> _products = new();

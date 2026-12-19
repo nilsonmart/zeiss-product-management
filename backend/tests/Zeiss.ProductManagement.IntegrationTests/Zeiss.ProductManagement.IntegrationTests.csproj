@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Zeiss.ProductManagement.Api\Zeiss.ProductManagement.Api.csproj" />
     <ProjectReference Include="..\..\src\Zeiss.ProductManagement.Infrastructure\Zeiss.ProductManagement.Infrastructure.csproj" />
+    <ProjectReference Include="..\Zeiss.ProductManagement.TestUtilities\Zeiss.ProductManagement.TestUtilities.csproj" />
   </ItemGroup>
 
 </Project>

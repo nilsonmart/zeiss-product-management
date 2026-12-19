@@ -3,7 +3,7 @@ using Zeiss.ProductManagement.Application.DTOs.Products;
 using Zeiss.ProductManagement.Application.Services;
 using Zeiss.ProductManagement.Domain.Entities;
 using Zeiss.ProductManagement.Domain.Exceptions;
-using Zeiss.ProductManagement.UnitTests.Fakes;
+using Zeiss.ProductManagement.TestUtilities.Fakes;
 
 namespace Zeiss.ProductManagement.UnitTests;
 
