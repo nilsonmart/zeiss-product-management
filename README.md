@@ -56,7 +56,8 @@ The API does not apply migrations automatically. Seeding is idempotent and runs 
 │   │   └── Zeiss.ProductManagement.Infrastructure/
 │   ├── tests/
 │   │   ├── Zeiss.ProductManagement.UnitTests/
-│   │   └── Zeiss.ProductManagement.IntegrationTests/
+│   │   ├── Zeiss.ProductManagement.IntegrationTests/
+│   │   └── Zeiss.ProductManagement.TestUtilities/
 │   └── Zeiss.ProductManagement.slnx
 ├── frontend/
 │   └── zeiss-product-management/
